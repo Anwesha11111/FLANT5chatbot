@@ -1,0 +1,310 @@
+Perfect — I’ll **design the complete chatbot system** for you (architecture + components + data flow) using **FLAN-T5 + React + Node.js + MongoDB + Flask**.
+No code yet, only **clear, exam-/project-ready system design** ✅
+
+---
+
+# 🧠 FLAN-T5 CHATBOT — SYSTEM DESIGN
+
+## 1️⃣ OVERALL ARCHITECTURE
+
+### 🔷 Architecture Type
+
+**Microservice-based architecture**
+
+### 🔷 Why?
+
+* AI model runs **independently** (Python best for ML)
+* Backend remains **lightweight & scalable**
+* Easy to replace or upgrade AI model later
+* Clean separation of concerns
+
+---
+
+## 2️⃣ HIGH-LEVEL ARCHITECTURE DIAGRAM (TEXT)
+
+```
+┌──────────────┐
+│   React UI   │
+│ (HTML/CSS)   │
+└──────┬───────┘
+       │ REST API (JSON)
+       ▼
+┌──────────────┐
+│ Node.js API  │
+│  (Express)   │
+│ Auth + Logic │
+└──────┬───────┘
+       │ REST API
+       ▼
+┌──────────────┐
+│ Flask AI API │
+│  (Python)    │
+│ FLAN-T5 LLM  │
+└──────┬───────┘
+       │
+       ▼
+┌──────────────┐
+│  MongoDB     │
+│ Chat History │
+└──────────────┘
+```
+
+---
+
+## 3️⃣ COMPONENT-WISE DESIGN
+
+---
+
+## 🖥️ FRONTEND DESIGN (React)
+
+### 🔹 Responsibilities
+
+* Chat UI
+* User input handling
+* Display chatbot responses
+* API communication with backend
+
+### 🔹 Key Components
+
+| Component       | Purpose                 |
+| --------------- | ----------------------- |
+| `ChatWindow`    | Displays messages       |
+| `MessageBubble` | User & bot messages     |
+| `ChatInput`     | Input box + send button |
+| `Loader`        | Typing indicator        |
+
+### 🔹 Data Flow (Frontend)
+
+```
+User types message
+↓
+React sends POST request
+↓
+Backend response received
+↓
+UI updates chat window
+```
+
+---
+
+## ⚙️ BACKEND DESIGN (Node.js + Express)
+
+### 🔹 Responsibilities
+
+* API gateway
+* Input validation
+* Communication with Flask AI service
+* Store & retrieve chat history
+* Security & error handling
+
+---
+
+### 🔹 Backend APIs
+
+#### 1️⃣ Send Message
+
+```
+POST /api/chat
+```
+
+**Request Body**
+
+```json
+{
+  "userId": "123",
+  "message": "Explain binary search"
+}
+```
+
+**Response**
+
+```json
+{
+  "reply": "Binary search is an efficient algorithm..."
+}
+```
+
+---
+
+#### 2️⃣ Fetch Chat History
+
+```
+GET /api/history/:userId
+```
+
+---
+
+### 🔹 Backend Internal Flow
+
+```
+Receive user message
+↓
+Save message to MongoDB
+↓
+Forward message to Flask AI
+↓
+Receive AI response
+↓
+Save AI reply
+↓
+Send reply to frontend
+```
+
+---
+
+## 🧠 AI MODULE DESIGN (Python + Flask)
+
+### 🔹 Why Flask?
+
+* Lightweight
+* Perfect for ML microservices
+* Easy REST API integration
+
+---
+
+### 🔹 Flask Responsibilities
+
+* Load FLAN-T5 model
+* Handle prompt engineering
+* Generate responses
+* Return clean AI output
+
+---
+
+### 🔹 AI API Endpoint
+
+```
+POST /generate
+```
+
+**Input**
+
+```json
+{
+  "prompt": "Explain binary search simply"
+}
+```
+
+**Output**
+
+```json
+{
+  "response": "Binary search works by dividing the array..."
+}
+```
+
+---
+
+### 🔹 FLAN-T5 Prompt Design (Core)
+
+**Prompt Template**
+
+```
+Instruction:
+You are a helpful, concise, and accurate AI assistant.
+
+User Question:
+{user_input}
+
+Answer:
+```
+
+✅ Optimized for FLAN-T5
+✅ Instruction-based
+✅ Produces clean responses
+
+---
+
+## 🗄️ DATABASE DESIGN (MongoDB)
+
+### 🔹 Collection: `chats`
+
+```json
+{
+  "_id": ObjectId,
+  "userId": "123",
+  "role": "user | bot",
+  "message": "What is binary search?",
+  "timestamp": ISODate()
+}
+```
+
+---
+
+### 🔹 Why MongoDB?
+
+* Flexible schema
+* Fast reads/writes
+* Ideal for chat logs
+* Easy scaling
+
+---
+
+## 4️⃣ COMPLETE DATA FLOW (END-TO-END)
+
+```
+User → React UI
+↓
+Node.js API (/api/chat)
+↓
+MongoDB (store user message)
+↓
+Flask AI Service (/generate)
+↓
+FLAN-T5 Model
+↓
+AI response generated
+↓
+MongoDB (store bot reply)
+↓
+Node.js
+↓
+React UI
+↓
+User sees reply
+```
+
+---
+
+## 5️⃣ NON-FUNCTIONAL DESIGN
+
+### 🔹 Performance
+
+* Model loaded **once** at Flask startup
+* Async API calls
+* Short prompt trimming
+
+### 🔹 Scalability
+
+* Backend & AI service can scale independently
+* MongoDB indexing on `userId`
+
+### 🔹 Security
+
+* Input sanitization
+* CORS configuration
+* Rate limiting (future)
+
+---
+
+## 6️⃣ WHY THIS DESIGN IS “GREAT” 🔥
+
+✅ Clean separation of frontend, backend & AI
+✅ Industry-standard architecture
+✅ Easy to debug & extend
+✅ Works well for **college projects + real deployment**
+✅ FLAN-T5 optimized for instruction-based chat
+
+---
+
+## NEXT STEPS 🚀
+
+Tell me what you want next:
+
+1️⃣ **Complete Flask + FLAN-T5 code**
+2️⃣ **Node.js + MongoDB backend code**
+3️⃣ **React chat UI code**
+4️⃣ **Best FLAN-T5 chatbot prompt (advanced)**
+5️⃣ **Deployment guide**
+
+Just reply with the number 👍
